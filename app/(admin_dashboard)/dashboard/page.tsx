@@ -9,49 +9,49 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+// import { useState } from "react";
 import {
   GraduationCap,
   School,
   PanelsTopLeft,
   ClipboardList,
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  Clock3,
-  CheckCheck,
+  // ChevronLeft,
+  // ChevronRight,
+  // Search,
+  // Clock3,
+  // CheckCheck,
 } from "lucide-react";
 import Link from "next/link";
-const activities = [
-  {
-    title: "Registrasi portal baru",
-    detail: "SMAN 1 Bangkinang · Ahmad Rizky",
-    time: "10 menit lalu",
-    icon: ClipboardList,
-    color: "bg-indigo-100 text-indigo-600",
-  },
-  {
-    title: "Portal kegiatan diperbarui",
-    detail: "Campus Visit 2026",
-    time: "35 menit lalu",
-    icon: PanelsTopLeft,
-    color: "bg-sky-100 text-sky-600",
-  },
-  {
-    title: "Data sekolah ditambahkan",
-    detail: "SMK Negeri 1 Kampar",
-    time: "1 jam lalu",
-    icon: School,
-    color: "bg-violet-100 text-violet-600",
-  },
-  {
-    title: "Registrasi disetujui",
-    detail: "Muhammad Farhan",
-    time: "2 jam lalu",
-    icon: CheckCheck,
-    color: "bg-emerald-100 text-emerald-600",
-  },
-];
+// const activities = [
+//   {
+//     title: "Registrasi portal baru",
+//     detail: "SMAN 1 Bangkinang · Ahmad Rizky",
+//     time: "10 menit lalu",
+//     icon: ClipboardList,
+//     color: "bg-indigo-100 text-indigo-600",
+//   },
+//   {
+//     title: "Portal kegiatan diperbarui",
+//     detail: "Campus Visit 2026",
+//     time: "35 menit lalu",
+//     icon: PanelsTopLeft,
+//     color: "bg-sky-100 text-sky-600",
+//   },
+//   {
+//     title: "Data sekolah ditambahkan",
+//     detail: "SMK Negeri 1 Kampar",
+//     time: "1 jam lalu",
+//     icon: School,
+//     color: "bg-violet-100 text-violet-600",
+//   },
+//   {
+//     title: "Registrasi disetujui",
+//     detail: "Muhammad Farhan",
+//     time: "2 jam lalu",
+//     icon: CheckCheck,
+//     color: "bg-emerald-100 text-emerald-600",
+//   },
+// ];
 
 const stats = [
   {
@@ -100,80 +100,80 @@ const stats = [
   },
 ];
 
-const chartValues = [38, 55, 44, 68, 49, 76, 61, 86, 67, 94, 72, 82];
-const chartLabels = [
-  "Nov",
-  "Des",
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "Mei",
-  "Jun",
-  "Jul",
-  "Agu",
-  "Sep",
-  "Okt",
-];
-const registrations = [
-  {
-    initials: "AR",
-    name: "Ahmad Rizky",
-    nim: "2301010021",
-    school: "SMAN 1 Bangkinang",
-    portal: "Promosi Gelombang I",
-    date: "25 Okt 2026",
-    status: "Disetujui",
-    color: "bg-indigo-100 text-indigo-700",
-  },
-  {
-    initials: "SP",
-    name: "Siti Putri Amelia",
-    nim: "2301010028",
-    school: "SMAN 2 Pekanbaru",
-    portal: "Campus Visit 2026",
-    date: "24 Okt 2026",
-    status: "Menunggu",
-    color: "bg-pink-100 text-pink-700",
-  },
-  {
-    initials: "MF",
-    name: "Muhammad Farhan",
-    nim: "2301010035",
-    school: "SMK Negeri 1 Kampar",
-    portal: "Promosi Gelombang I",
-    date: "24 Okt 2026",
-    status: "Disetujui",
-    color: "bg-amber-100 text-amber-700",
-  },
-  {
-    initials: "NA",
-    name: "Nur Aisyah",
-    nim: "2301010042",
-    school: "MAN 1 Kampar",
-    portal: "Campus Visit 2026",
-    date: "23 Okt 2026",
-    status: "Ditinjau",
-    color: "bg-emerald-100 text-emerald-700",
-  },
-];
+// const chartValues = [38, 55, 44, 68, 49, 76, 61, 86, 67, 94, 72, 82];
+// const chartLabels = [
+//   "Nov",
+//   "Des",
+//   "Jan",
+//   "Feb",
+//   "Mar",
+//   "Apr",
+//   "Mei",
+//   "Jun",
+//   "Jul",
+//   "Agu",
+//   "Sep",
+//   "Okt",
+// ];
+// const registrations = [
+//   {
+//     initials: "AR",
+//     name: "Ahmad Rizky",
+//     nim: "2301010021",
+//     school: "SMAN 1 Bangkinang",
+//     portal: "Promosi Gelombang I",
+//     date: "25 Okt 2026",
+//     status: "Disetujui",
+//     color: "bg-indigo-100 text-indigo-700",
+//   },
+//   {
+//     initials: "SP",
+//     name: "Siti Putri Amelia",
+//     nim: "2301010028",
+//     school: "SMAN 2 Pekanbaru",
+//     portal: "Campus Visit 2026",
+//     date: "24 Okt 2026",
+//     status: "Menunggu",
+//     color: "bg-pink-100 text-pink-700",
+//   },
+//   {
+//     initials: "MF",
+//     name: "Muhammad Farhan",
+//     nim: "2301010035",
+//     school: "SMK Negeri 1 Kampar",
+//     portal: "Promosi Gelombang I",
+//     date: "24 Okt 2026",
+//     status: "Disetujui",
+//     color: "bg-amber-100 text-amber-700",
+//   },
+//   {
+//     initials: "NA",
+//     name: "Nur Aisyah",
+//     nim: "2301010042",
+//     school: "MAN 1 Kampar",
+//     portal: "Campus Visit 2026",
+//     date: "23 Okt 2026",
+//     status: "Ditinjau",
+//     color: "bg-emerald-100 text-emerald-700",
+//   },
+// ];
 
 export default function DashboardPage() {
-  const [period, setPeriod] = useState("12 bulan");
-  const [search, setSearch] = useState("");
+  // const [period, setPeriod] = useState("12 bulan");
+  // const [search, setSearch] = useState("");
 
-  const [statusFilter, setStatusFilter] = useState("Semua status");
-  const filteredRegistrations = registrations.filter((item) => {
-    const matchesSearch =
-      `${item.name} ${item.nim} ${item.school} ${item.portal}`
-        .toLowerCase()
-        .includes(search.toLowerCase());
+  // const [statusFilter, setStatusFilter] = useState("Semua status");
+  // const filteredRegistrations = registrations.filter((item) => {
+  //   const matchesSearch =
+  //     `${item.name} ${item.nim} ${item.school} ${item.portal}`
+  //       .toLowerCase()
+  //       .includes(search.toLowerCase());
 
-    const matchesStatus =
-      statusFilter === "Semua status" || item.status === statusFilter;
+  //   const matchesStatus =
+  //     statusFilter === "Semua status" || item.status === statusFilter;
 
-    return matchesSearch && matchesStatus;
-  });
+  //   return matchesSearch && matchesStatus;
+  // });
 
   return (
     <>
@@ -194,10 +194,10 @@ export default function DashboardPage() {
                 )} */}
             Halaman Dashboard
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
-            {/* {pageDescriptions[activeMenu]} */}
+          {/* <p className="mt-2 text-sm text-slate-500">
+            {pageDescriptions[activeMenu]}
             Ini halamn dashboard
-          </p>
+          </p> */}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 shadow-sm">

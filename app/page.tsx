@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import Image from "next/image";
-// import Link from "next/link";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { login } from "@/src/modules/auth/auth.service";
 import {
@@ -42,16 +41,12 @@ function Logo({ className = "" }: { className?: string }) {
 }
 
 export default function LoginPage() {
-  // const [role, setRole] = useState<Role>("mahasiswa");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
-  // const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
-  // const [error, setError] = useState("");
   const [errors, setErrors] = useState<LoginErrorResponse>();
   const router = useRouter();
-  // const idLabel = role === "mahasiswa" ? "NIM" : "NIP / Email kampus";
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -78,12 +73,6 @@ export default function LoginPage() {
 
   return (
     <>
-      {/* <style>{`
-        @keyframes bk-rise { from { opacity: 0; transform: translateY(24px) scale(.94) } to { opacity: 1; transform: none } }
-        .bk-rise { animation: bk-rise .9s cubic-bezier(.2,.8,.2,1) both }
-        @media (prefers-reduced-motion: reduce) { .bk-rise { animation: none } }
-      `}</style> */}
-
       <main
         className={`${body.className} grid min-h-screen bg-[#FFF8F0] text-[#1E1B19] lg:grid-cols-[1.05fr_1fr]`}
       >
@@ -200,12 +189,6 @@ export default function LoginPage() {
                   >
                     Kata sandi
                   </label>
-                  {/* <Link
-                    href="/lupa-sandi"
-                    className="text-sm font-semibold text-[#00743A] underline-offset-4 hover:underline"
-                  >
-                    Lupa kata sandi?
-                  </Link> */}
                 </div>
                 <div className="relative">
                   <input
@@ -227,24 +210,6 @@ export default function LoginPage() {
                   </button>
                 </div>
               </div>
-
-              {/* <label className="flex cursor-pointer items-center gap-3 text-sm text-[#4A423B]">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="h-[18px] w-[18px] rounded border-[#CDBFB0] accent-[#FF7200]"
-                />
-                Ingat saya di perangkat ini
-              </label> */}
-
-              {/* <div aria-live="polite">
-                {error && (
-                  <p className="rounded-xl border border-[#E8B4AE] bg-[#FBEDEB] px-4 py-3 text-sm text-[#8A2A1F]">
-                    {error}
-                  </p>
-                )}
-              </div> */}
 
               <button
                 type="submit"

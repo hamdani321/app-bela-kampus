@@ -22,6 +22,7 @@ export interface SekolahRequest {
   email: string;
   alamat: string;
   telepon: string;
+  namaKepsek: string;
   latitude: string;
   longitude: string;
 }
@@ -35,6 +36,7 @@ export interface SekolahErrorResponse {
     email?: string[];
     telepon?: string[];
     alamat?: string[];
+    namaKepsek?: string[];
     latitude?: string[];
     longitude?: string[];
   };

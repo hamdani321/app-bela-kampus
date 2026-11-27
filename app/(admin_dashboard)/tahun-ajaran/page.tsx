@@ -10,6 +10,7 @@ import {
 } from "ag-grid-community";
 import { AgGridProvider, AgGridReact } from "ag-grid-react";
 import { formatDate } from "@/src/modules/utilities/date-formatter";
+import Link from "next/link";
 
 const modules = [AllCommunityModule];
 
@@ -271,7 +272,8 @@ export default function TahunAjaranPage() {
             </p>
           </div>
 
-          <button
+          <Link
+            href={`/tahun-ajaran/create`}
             type="button"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20"
           >
@@ -287,7 +289,7 @@ export default function TahunAjaranPage() {
               <path d="M12 5v14M5 12h14" />
             </svg>
             Tambah Tahun Ajaran
-          </button>
+          </Link>
         </div>
 
         {/* Statistics */}

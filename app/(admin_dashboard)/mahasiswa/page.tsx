@@ -91,7 +91,7 @@ export default function MahasiswaPage() {
         filter: true,
       },
       {
-        field: "kode_prodi",
+        field: "prodi.nama",
         headerName: "Program Studi",
         minWidth: 190,
         flex: 1,

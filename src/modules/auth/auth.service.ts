@@ -3,9 +3,10 @@ import { LoginRequest, LoginResponse } from "./auth.request";
 export async function login(
   loginRequest: LoginRequest
 ): Promise<LoginResponse> {
-  const response = await fetch(`http://localhost:3001/api/auth`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}auth`, {
     method: "POST",
     headers: {
+      Accept: "application/json",
       "Content-Type": "application/json",
     },
     credentials: "include",
@@ -15,6 +16,30 @@ export async function login(
   if (!response.ok) {
     throw responseBody;
   }
-  localStorage.setItem("access_token", responseBody.access_token);
   return responseBody;
+}
+
+export async function currentUser() {
+  try {
+    const response = await fetch(`http://localhost:3001/api/auth/user`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        return null;
+      }
+
+      throw new Error("Gagal mengambil data user");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Current user error:", error);
+    throw error;
+  }
 }

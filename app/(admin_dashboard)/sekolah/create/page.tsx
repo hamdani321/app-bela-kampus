@@ -17,11 +17,17 @@ export default function CreateSekolahPage() {
     email: "",
     alamat: "",
     telepon: "",
+    namaKepsek: "",
     latitude: "",
     longitude: "",
   });
   const [errors, setErrors] = useState<SekolahErrorResponse>();
   const router = useRouter();
+
+  const inputClass = (isError: boolean) =>
+    `w-full rounded-xl border ${
+      isError ? "border-red-500" : "border-slate-200"
+    }  bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10`;
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -38,7 +44,7 @@ export default function CreateSekolahPage() {
       }).then(() => {
         router.push("/sekolah");
       });
-    } catch (error) {
+    } catch (error: any) {
       console.log(error);
 
       setErrors(error as SekolahErrorResponse);
@@ -120,7 +126,7 @@ export default function CreateSekolahPage() {
         </div>
 
         {/* Info Banner */}
-        <div className="flex gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/80 p-4 sm:p-5">
+        {/* <div className="flex gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/80 p-4 sm:p-5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -146,7 +152,7 @@ export default function CreateSekolahPage() {
               benar agar memudahkan koordinasi kegiatan Bela Kampus.
             </p>
           </div>
-        </div>
+        </div> */}
 
         {/* Form */}
         <form className="space-y-6" onSubmit={handleSubmit}>
@@ -193,14 +199,16 @@ export default function CreateSekolahPage() {
                     setForm({ ...form, nama: event.target.value });
                   }}
                   maxLength={255}
-                  placeholder="Contoh: SMA Negeri 1 Bangkinang"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.nama != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.nama ? (
                   <>
-                    {errors?.errors?.nama.map((message) => (
+                    {errors?.errors?.nama.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
@@ -219,41 +227,27 @@ export default function CreateSekolahPage() {
                   NPSN <span className="text-rose-500">*</span>
                 </label>
                 <input
-                  id="nama"
                   type="text"
                   value={form.npsn}
                   onChange={(event) => {
                     setForm({ ...form, npsn: event.target.value });
                   }}
                   maxLength={255}
-                  placeholder="Contoh: SMA Negeri 1 Bangkinang"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.npsn != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.npsn ? (
                   <>
-                    {errors?.errors?.npsn.map((message) => (
+                    {errors?.errors?.npsn.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
                   </>
                 ) : null}
-                {/* <select
-                  id="jenis"
-                  name="jenis"
-                  
-                  defaultValue=""
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
-                >
-                  <option value="" disabled>
-                    Pilih jenjang pendidikan
-                  </option>
-                  <option value="SMA">SMA</option>
-                  <option value="SMK">SMK</option>
-                  <option value="MA">MA</option>
-                  <option value="LAINNYA">Lainnya</option>
-                </select> */}
               </div>
 
               <div>
@@ -271,29 +265,57 @@ export default function CreateSekolahPage() {
                     setForm({ ...form, email: event.target.value });
                   }}
                   maxLength={255}
-                  placeholder="Contoh: SMA Negeri 1 Bangkinang"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.email != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.email ? (
                   <>
-                    {errors?.errors?.email.map((message) => (
+                    {errors?.errors?.email.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
                   </>
                 ) : null}
-                {/* <select
-                  id="status"
-                  name="status"
-                  
-                  defaultValue="NEGERI"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="nama"
+                  className="mb-2 block text-sm font-semibold text-slate-700"
                 >
-                  <option value="NEGERI">Negeri</option>
-                  <option value="SWASTA">Swasta</option>
-                </select> */}
+                  Nama Kepala Sekolah
+                  {/* <span className="text-rose-500">*</span> */}
+                </label>
+                <input
+                  type="text"
+                  value={form.namaKepsek}
+                  onChange={(event) => {
+                    setForm({ ...form, namaKepsek: event.target.value });
+                  }}
+                  maxLength={255}
+                  className={inputClass(errors?.errors?.namaKepsek != null)}
+                  // className={inputClass(true)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                />
+                {errors?.errors?.nama ? (
+                  <>
+                    {errors?.errors?.nama.map((message, index) => (
+                      <>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
+                        <br></br>
+                      </>
+                    ))}
+                  </>
+                ) : null}
+                {/* <p className="mt-2 text-xs text-slate-400">
+                  Gunakan nama resmi sekolah sesuai data administrasi.
+                </p> */}
               </div>
             </div>
           </section>
@@ -345,14 +367,17 @@ export default function CreateSekolahPage() {
                     setForm({ ...form, alamat: event.target.value });
                   }}
                   rows={3}
+                  className={inputClass(errors?.errors?.alamat != null)}
                   placeholder="Masukkan nama jalan, nomor, desa atau kelurahan..."
-                  className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  // className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.alamat ? (
                   <>
-                    {errors?.errors?.alamat.map((message) => (
+                    {errors?.errors?.alamat.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
@@ -375,13 +400,16 @@ export default function CreateSekolahPage() {
                     setForm({ ...form, telepon: event.target.value });
                   }}
                   placeholder=""
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.telepon != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.telepon ? (
                   <>
-                    {errors?.errors?.telepon.map((message) => (
+                    {errors?.errors?.telepon.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
@@ -459,13 +487,16 @@ export default function CreateSekolahPage() {
                   min="-90"
                   max="90"
                   placeholder="Contoh: 0.3296148"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.latitude != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.latitude ? (
                   <>
-                    {errors?.errors?.latitude.map((message) => (
+                    {errors?.errors?.latitude.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
@@ -491,13 +522,16 @@ export default function CreateSekolahPage() {
                     setForm({ ...form, longitude: event.target.value });
                   }}
                   placeholder="Contoh: 101.0327029"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.longitude != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 />
                 {errors?.errors?.longitude ? (
                   <>
-                    {errors?.errors?.longitude.map((message) => (
+                    {errors?.errors?.longitude.map((message, index) => (
                       <>
-                        <small className="text-red-600">{message}</small>
+                        <small key={index} className="text-red-600">
+                          {message}
+                        </small>
                         <br></br>
                       </>
                     ))}
@@ -627,7 +661,7 @@ export default function CreateSekolahPage() {
                   Batal
                 </a>
 
-                <button
+                {/* <button
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-[0.98]"
                 >
@@ -646,6 +680,60 @@ export default function CreateSekolahPage() {
                     />
                   </svg>
                   Simpan Sekolah
+                </button> */}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg transition active:scale-[0.98] ${
+                    loading
+                      ? "cursor-not-allowed bg-indigo-400"
+                      : "bg-indigo-600 shadow-indigo-600/20 hover:bg-indigo-700"
+                  }`}
+                >
+                  {loading ? (
+                    <>
+                      <svg
+                        className="h-4 w-4 animate-spin"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                        />
+                      </svg>
+                      Please wait...
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                      Simpan Sekolah
+                    </>
+                  )}
                 </button>
               </div>
             </div>

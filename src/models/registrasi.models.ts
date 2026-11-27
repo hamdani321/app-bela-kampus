@@ -34,10 +34,19 @@ export interface RegistrasiResponse {
   data: Registrasi[];
 }
 
+export interface RegistrasiValidationErrors {
+  message: string;
+  errors: {
+    portal_id: string[];
+    sekolah_id: string[];
+    registrasi_anggota: string[];
+    tipe: string[];
+  };
+}
+
 export interface RegistrasiPortalRequest {
-  portal_id: number;
-  sekolah_id: number;
+  portal_id: string;
+  sekolah_id: string;
   tipe: string;
-  // registrasi_anggota: Mahasiswa[] | null;
   registrasi_anggota: { nim: string }[];
 }

@@ -2,7 +2,7 @@
 import { Portal } from "@/src/models/portal.models";
 import { getDetailPortal } from "@/src/modules/portal/services/portal.service";
 import { useParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AllCommunityModule,
   ColDef,
@@ -10,17 +10,17 @@ import {
 } from "ag-grid-community";
 import { AgGridProvider, AgGridReact } from "ag-grid-react";
 import { Registrasi } from "@/src/models/registrasi.models";
-import { Eye, Pencil, Trash2, UserRound, Users } from "lucide-react";
+import { Eye, UserRound, Users } from "lucide-react";
 
 const modules = [AllCommunityModule];
 export default function DetailDataPortal() {
   const [portal, setPortal] = useState<Portal | null>(null);
   const { id } = useParams();
-  async function fetchDetailPortal() {
-    const result = await getDetailPortal(Number(id));
-    console.log(result);
+  const fetchDetailPortal = useCallback(async () => {
+    const result = await getDetailPortal(String(id));
+
     setPortal(result.data);
-  }
+  }, []);
   useEffect(() => {
     fetchDetailPortal();
   }, []);
@@ -163,29 +163,10 @@ export default function DetailDataPortal() {
             <button
               type="button"
               title="Lihat detail"
-              //   onClick={() => onDetail(data.id)}
               className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
             >
               <Eye size={17} />
             </button>
-
-            {/* <button
-              type="button"
-              title="Edit registrasi"
-              //   onClick={() => onEdit(data.id)}
-              className="rounded-lg p-2 text-slate-500 transition hover:bg-amber-50 hover:text-amber-600"
-            >
-              <Pencil size={17} />
-            </button> */}
-
-            {/* <button
-              type="button"
-              title="Hapus registrasi"
-              //   onClick={() => onDelete(data.id)}
-              className="rounded-lg p-2 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
-            >
-              <Trash2 size={17} />
-            </button> */}
           </div>
         ),
       },
@@ -266,7 +247,8 @@ export default function DetailDataPortal() {
                 Tahun Ajaran
               </p>
               <p className="mt-2 text-base font-bold text-slate-800">
-                2026/2027
+                {/* 2026/2027 */}
+                {portal?.tahun_ajaran?.nama}
               </p>
             </div>
 
@@ -274,17 +256,19 @@ export default function DetailDataPortal() {
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                 Semester
               </p>
-              <p className="mt-2 text-base font-bold text-slate-800">Ganjil</p>
+              <p className="mt-2 text-base font-bold text-slate-800">
+                {portal?.tahun_ajaran?.jenis}
+              </p>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-4">
+            {/* <div className="rounded-xl bg-slate-50 p-4">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
                 Kelompok
               </p>
               <p className="mt-2 text-base font-bold text-slate-800">
                 Kelompok A
               </p>
-            </div>
+            </div> */}
 
             <div className="rounded-xl bg-slate-50 p-4">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
@@ -293,7 +277,7 @@ export default function DetailDataPortal() {
               <div className="mt-2 flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 <span className="text-base font-bold text-emerald-700">
-                  Aktif
+                  {portal?.status}
                 </span>
               </div>
             </div>
@@ -304,11 +288,13 @@ export default function DetailDataPortal() {
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-700">
                 <span className="rounded-lg border border-slate-200 px-3 py-2">
-                  01 September 2026
+                  {/* 01 September 2026 */}
+                  {portal?.waktu_mulai}
                 </span>
                 <span className="text-slate-400">sampai</span>
                 <span className="rounded-lg border border-slate-200 px-3 py-2">
-                  31 Desember 2026
+                  {/* 31 Desember 2026 */}
+                  {portal?.waktu_selesai}
                 </span>
               </div>
             </div>
@@ -435,7 +421,7 @@ export default function DetailDataPortal() {
             </p>
           </div>
 
-          <button className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-cyan-700 hover:to-blue-800">
+          {/* <button className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-cyan-700 hover:to-blue-800">
             <svg
               className="h-4 w-4"
               fill="none"
@@ -450,7 +436,7 @@ export default function DetailDataPortal() {
               />
             </svg>
             Tambah Registrasi
-          </button>
+          </button> */}
         </div>
 
         {/* Filter */}

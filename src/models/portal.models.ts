@@ -17,10 +17,18 @@ export class Portal {
   registrasi?: Registrasi[];
 }
 
+export interface PortalRequest {
+  tahun_ajaran_id: string;
+  waktu_mulai: string;
+  waktu_selesai: string;
+  status: string;
+}
+
 export interface PortalResponse {
   message: string;
   data: Portal[] | null;
 }
+
 export interface DetailPortalResponse {
   message: string;
   data: Portal | null;
@@ -34,6 +42,17 @@ export interface PortalRegistrasiResponse {
     registrasi_anggota: RegistrasiAnggota | null;
   };
 }
+
+export interface PortalValidationErrors {
+  message: string;
+  errors: {
+    tahun_ajaran_id: string[];
+    waktu_mulai: string[];
+    waktu_selesai: string[];
+    status: string[];
+  };
+}
+
 export interface PortalFormRegistrasiDataResponse {
   message: string;
   data: {

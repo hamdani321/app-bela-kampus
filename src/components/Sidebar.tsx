@@ -30,6 +30,8 @@ const navigation: { title: string; items: MenuItem[] }[] = [
       { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
       { label: "Mahasiswa", icon: GraduationCap, href: "/mahasiswa" },
       { label: "Sekolah", icon: School, href: "/sekolah" },
+      { label: "Kelas", icon: School, href: "/kelas" },
+      { label: "Prodi", icon: School, href: "/prodi" },
     ],
   },
   {

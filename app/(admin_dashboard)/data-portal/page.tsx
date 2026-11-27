@@ -4,7 +4,7 @@ import { Portal } from "@/src/models/portal.models";
 import { getPortal } from "@/src/modules/portal/services/portal.service";
 import { formatDate } from "@/src/modules/utilities/date-formatter";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 export default function PortalPage() {
   const [portals, setPortals] = useState<Portal[] | null>([]);
@@ -65,10 +65,11 @@ export default function PortalPage() {
     []
   );
 
-  async function fetchPortal() {
+  const fetchPortal = useCallback(async () => {
     const result = await getPortal();
     setPortals(result.data);
-  }
+  }, []);
+
   useEffect(() => {
     fetchPortal();
   }, []);
@@ -95,8 +96,8 @@ export default function PortalPage() {
           </p>
         </div>
 
-        <button
-          type="button"
+        <Link
+          href={`/data-portal/create`}
           className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
         >
           <svg
@@ -113,7 +114,7 @@ export default function PortalPage() {
             />
           </svg>
           Buat Portal Baru
-        </button>
+        </Link>
       </section>
 
       {/* Statistik */}
@@ -389,10 +390,10 @@ export default function PortalPage() {
 
             {/* Card Content */}
             <div className="space-y-5 p-5">
-              <p className="min-h-[3rem] text-sm leading-6 text-slate-500">
-                {/* {portal.} */}
+              {/* <p className="min-h-[3rem] text-sm leading-6 text-slate-500">
+                
                 Deskripsi
-              </p>
+              </p> */}
 
               {/* Tahun ajaran */}
               <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
@@ -415,7 +416,7 @@ export default function PortalPage() {
                   <div>
                     <p className="text-xs text-slate-500">Tahun Ajaran</p>
                     <p className="mt-0.5 text-sm font-semibold text-slate-800">
-                      {portal.tahun_ajaran_id}
+                      {portal.tahun_ajaran?.nama} - {portal.tahun_ajaran?.jenis}
                     </p>
                   </div>
                 </div>

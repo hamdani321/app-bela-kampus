@@ -9,6 +9,7 @@ export async function getSekolah(): Promise<SekolahResponse> {
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
   });
 
   const responseBody: SekolahResponse = await response.json();
@@ -16,12 +17,13 @@ export async function getSekolah(): Promise<SekolahResponse> {
 }
 
 export async function createSekolah(sekolahPayload: SekolahRequest) {
-  const response = await fetch(`http://localhost:3001/api/sekolah`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}sekolah`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(sekolahPayload),
+    credentials: "include",
   });
   const responseBody = await response.json();
   if (!response.ok) {

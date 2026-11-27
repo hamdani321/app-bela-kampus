@@ -1,7 +1,10 @@
 "use client";
 import { Mahasiswa } from "@/src/models/mahasiswa.models";
 import { Portal } from "@/src/models/portal.models";
-import { RegistrasiPortalRequest } from "@/src/models/registrasi.models";
+import {
+  RegistrasiPortalRequest,
+  RegistrasiValidationErrors,
+} from "@/src/models/registrasi.models";
 import { Sekolah } from "@/src/models/sekolah.models";
 import {
   getDataFormRegistrasiPortal,
@@ -23,16 +26,19 @@ import Swal from "sweetalert2";
 const modules = [AllCommunityModule];
 
 export default function FormRegistrasiPortal() {
-  const [tipeRegistrasi, setTipeRegistrasi] = useState<string>("INDIVIDU");
-  const [sekolahId, setSekolahId] = useState<string>();
+  const [tipeRegistrasi, setTipeRegistrasi] = useState<string>("");
+  const [sekolahId, setSekolahId] = useState<string>("");
   const [registrasiAnggota, setRegistrasiAnggota] = useState<Mahasiswa[]>([]);
   const [sekolah, setSekolah] = useState<Sekolah[] | null>([]);
   const [portal, setPortal] = useState<Portal | null>(null);
   const [mahasiswa, setMahasiswa] = useState<Mahasiswa[]>([]);
+
+  const [errors, setErrors] = useState<RegistrasiValidationErrors>();
+
   const router = useRouter();
   const { idPortal } = useParams();
   async function fetchDataFormRegistrasiPortal() {
-    const result = await getDataFormRegistrasiPortal(Number(idPortal));
+    const result = await getDataFormRegistrasiPortal(String(idPortal));
     console.log(result);
     setMahasiswa(result.data.mahasiswa);
     setPortal(result.data.portal);
@@ -42,26 +48,26 @@ export default function FormRegistrasiPortal() {
     fetchDataFormRegistrasiPortal();
   }, []);
 
-  const users = [
-    {
-      id: 1,
-      nama: "Ahmad Fauzan",
-      nim: "202301001",
-      email: "ahmad.fauzan@gmail.com",
-    },
-    {
-      id: 2,
-      nama: "Siti Rahmawati",
-      nim: "202301002",
-      email: "siti.rahmawati@gmail.com",
-    },
-    {
-      id: 3,
-      nama: "Muhammad Rizky",
-      nim: "202301003",
-      email: "muhammad.rizky@gmail.com",
-    },
-  ];
+  // const users = [
+  //   {
+  //     id: 1,
+  //     nama: "Ahmad Fauzan",
+  //     nim: "202301001",
+  //     email: "ahmad.fauzan@gmail.com",
+  //   },
+  //   {
+  //     id: 2,
+  //     nama: "Siti Rahmawati",
+  //     nim: "202301002",
+  //     email: "siti.rahmawati@gmail.com",
+  //   },
+  //   {
+  //     id: 3,
+  //     nama: "Muhammad Rizky",
+  //     nim: "202301003",
+  //     email: "muhammad.rizky@gmail.com",
+  //   },
+  // ];
 
   const defaultColDef = useMemo<ColDef<Mahasiswa>>(
     () => ({
@@ -199,19 +205,28 @@ export default function FormRegistrasiPortal() {
     ],
     []
   );
+  const inputClass = useMemo(
+    () => (isError: boolean) =>
+      `w-full rounded-xl border ${
+        isError ? "border-red-500" : "border-slate-300"
+      }  bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10`,
+    []
+  );
 
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      const registasiPayload: RegistrasiPortalRequest = {
-        portal_id: Number(idPortal),
-        sekolah_id: Number(sekolahId),
+      const registrasiPayload: RegistrasiPortalRequest = {
+        portal_id: String(idPortal),
+        sekolah_id: String(sekolahId),
         tipe: tipeRegistrasi,
         registrasi_anggota: registrasiAnggota.map((item) => ({
           nim: item.nim,
         })),
       };
-      const result = await registrasiPortal(registasiPayload);
+      console.log(registrasiPayload);
+
+      const result = await registrasiPortal(registrasiPayload);
       Swal.fire({
         title: "Sukses!",
         text: result.message,
@@ -219,7 +234,11 @@ export default function FormRegistrasiPortal() {
       }).then(() => {
         router.push("/portal");
       });
-    } catch (error) {}
+    } catch (error: any) {
+      console.log(error);
+
+      setErrors(error);
+    }
   };
 
   return (
@@ -676,8 +695,7 @@ export default function FormRegistrasiPortal() {
                 onChange={(event) => {
                   setSekolahId(event.target.value);
                 }}
-                defaultValue=""
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                className={inputClass(errors?.errors?.sekolah_id != null)}
               >
                 <option>Pilih sekolah tujuan</option>
                 {sekolah?.map((item, index) => (
@@ -686,10 +704,13 @@ export default function FormRegistrasiPortal() {
                   </option>
                 ))}
               </select>
-
-              <p className="text-xs text-slate-400">
-                Pilih sekolah yang menjadi tujuan kegiatan Bela Kampus.
-              </p>
+              {errors?.errors?.sekolah_id?.map((message, index) => {
+                return (
+                  <small key={index} className="text-xs text-red-400">
+                    <p>{message}</p>
+                  </small>
+                );
+              })}
             </div>
 
             {/* Tipe */}
@@ -708,24 +729,34 @@ export default function FormRegistrasiPortal() {
                 onChange={(event) => setTipeRegistrasi(event.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
               >
-                <option value="" disabled>
-                  Pilih tipe registrasi
-                </option>
+                <option>Pilih tipe registrasi</option>
                 <option value="INDIVIDU">Individu</option>
                 <option value="KELOMPOK">Kelompok</option>
               </select>
-
-              <p className="text-xs text-slate-400">
+              {errors?.errors?.tipe?.map((message, index) => {
+                return (
+                  <small key={index} className="text-xs text-red-400">
+                    <p>{message}</p>
+                  </small>
+                );
+              })}
+              {/* <p className="text-xs text-slate-400">
                 Tentukan apakah registrasi dilakukan secara individu atau
                 kelompok.
-              </p>
+              </p> */}
             </div>
 
             {/* Table Mahasiswa */}
 
-            {tipeRegistrasi == "INDIVIDU" ? null : (
+            {tipeRegistrasi == "KELOMPOK" ? (
               <>
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <div
+                  className={`overflow-hidden rounded-2xl border ${
+                    errors?.errors?.registrasi_anggota != null
+                      ? "border-red-500"
+                      : "border-slate-200"
+                  }  bg-white shadow-sm`}
+                >
                   {/* Header */}
                   <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -810,15 +841,25 @@ export default function FormRegistrasiPortal() {
                   </div>
 
                   {/* Footer */}
-                  <div className="flex flex-col gap-2 border-t border-slate-100 bg-slate-50/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  {/* <div className="flex flex-col gap-2 border-t border-slate-100 bg-slate-50/50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-slate-500">
+                      jumlah
                       Menampilkan {users.length} data pengguna
                     </p>
                     <span className="text-xs font-medium text-slate-500">
                       Total: {users.length} pengguna
+                      total
                     </span>
-                  </div>
+                  </div> */}
                 </div>
+                {errors?.errors?.registrasi_anggota?.map((message, index) => {
+                  return (
+                    <small key={index} className="text-xs text-red-400">
+                      <p>{message}</p>
+                    </small>
+                  );
+                })}
+
                 <div
                   style={{
                     height: "500px",
@@ -842,7 +883,7 @@ export default function FormRegistrasiPortal() {
                   </AgGridProvider>
                 </div>
               </>
-            )}
+            ) : null}
 
             {/* End Table Mahasiswa */}
 

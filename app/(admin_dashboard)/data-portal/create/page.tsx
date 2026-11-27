@@ -1,4 +1,73 @@
+"use client";
+import {
+  PortalRequest,
+  PortalValidationErrors,
+} from "@/src/models/portal.models";
+import { TahunAjaran } from "@/src/models/tahun_ajaran.models";
+import { createPortal } from "@/src/modules/portal/services/portal.service";
+import { getTahunAjaran } from "@/src/modules/tahun_ajaran/services/tahun-ajaran.service";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Swal from "sweetalert2";
+
 export default function CreatePortalPage() {
+  const [loading, setLoading] = useState(false);
+  const [tahunAjaran, setTahunAjaran] = useState<TahunAjaran[]>([]);
+
+  const [waktuMulai, setWaktuMulai] = useState("");
+  const [waktuSelesai, setWaktuSelesai] = useState("");
+  const [status, setStatus] = useState("");
+  const [tahunAjaranId, setTahunAjaranId] = useState("");
+  const [errors, setErrors] = useState<PortalValidationErrors>();
+
+  const inputClass = useMemo(
+    () => (isError: boolean) => {
+      return `w-full min-w-0 rounded-xl border ${
+        isError ? "border-red-500" : "border-gray-300"
+      } bg-gray-50 px-3 py-3 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10`;
+    },
+    []
+  );
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    setLoading(true);
+    try {
+      const request: PortalRequest = {
+        tahun_ajaran_id: tahunAjaranId,
+        waktu_mulai: waktuMulai,
+        waktu_selesai: waktuSelesai,
+        status: status,
+      };
+
+      const result = await createPortal(request);
+      Swal.fire({
+        title: "Sukses!",
+        text: result.message,
+        icon: "success",
+      });
+    } catch (error: any) {
+      console.log(error);
+
+      setErrors(error);
+    }
+  };
+
+  const fetchTahunAjaran = useCallback(async () => {
+    try {
+      const result = await getTahunAjaran();
+      console.log(result);
+
+      setTahunAjaran(result.data);
+    } catch (error: any) {
+      console.log(error);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchTahunAjaran();
+  }, []);
+
   return (
     <>
       <div className="mx-auto max-w-7xl space-y-8">
@@ -48,7 +117,10 @@ export default function CreatePortalPage() {
         </div>
 
         {/* Form Card */}
-        <form className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+        <form
+          onSubmit={handleSubmit}
+          className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm"
+        >
           {/* Card Header */}
           <div className="border-b border-gray-100 bg-gradient-to-r from-indigo-50 via-white to-white px-6 py-6 sm:px-8">
             <h2 className="text-lg font-bold text-gray-900">
@@ -71,18 +143,22 @@ export default function CreatePortalPage() {
 
               <div className="relative">
                 <select
-                  id="tahun_ajaran_id"
-                  name="tahun_ajaran_id"
-                  required
-                  defaultValue=""
-                  className="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3.5 pr-11 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 hover:border-gray-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  value={tahunAjaranId}
+                  onChange={(event) => setTahunAjaranId(event.target.value)}
+                  className={inputClass(
+                    errors?.errors?.tahun_ajaran_id != null
+                  )}
                 >
                   <option value="" disabled>
                     Pilih tahun ajaran
                   </option>
-                  {/* Ganti dengan data dari API */}
-                  <option value="1">2026/2027 - Ganjil</option>
-                  <option value="2">2026/2027 - Genap</option>
+                  {tahunAjaran.map((item, index) => {
+                    return (
+                      <option key={index} value={item.id}>
+                        {item.nama} - {item.jenis}
+                      </option>
+                    );
+                  })}
                 </select>
 
                 <svg
@@ -98,9 +174,16 @@ export default function CreatePortalPage() {
                 </svg>
               </div>
 
-              <p className="mt-2 text-xs text-gray-500">
+              {errors?.errors?.tahun_ajaran_id?.map((message, index) => {
+                return (
+                  <small key={index} className="mt-2 text-xs text-red-500">
+                    <p>{message}</p>
+                  </small>
+                );
+              })}
+              {/* <p className="mt-2 text-xs text-gray-500">
                 Pilih tahun ajaran yang menjadi periode kegiatan portal.
-              </p>
+              </p> */}
             </div>
 
             {/* Periode Portal */}
@@ -150,12 +233,18 @@ export default function CreatePortalPage() {
                     Tanggal dan waktu <span className="text-red-500">*</span>
                   </label>
                   <input
-                    id="waktu_mulai"
-                    name="waktu_mulai"
                     type="datetime-local"
-                    required
-                    className="w-full min-w-0 rounded-xl border border-gray-300 bg-gray-50 px-3 py-3 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                    value={waktuMulai}
+                    onChange={(event) => setWaktuMulai(event.target.value)}
+                    className={inputClass(errors?.errors?.waktu_mulai != null)}
                   />
+                  {errors?.errors?.waktu_mulai?.map((message, index) => {
+                    return (
+                      <small key={index} className="mt-2 text-xs text-red-500">
+                        <p>{message}</p>
+                      </small>
+                    );
+                  })}
                 </div>
 
                 {/* Waktu Selesai */}
@@ -194,12 +283,20 @@ export default function CreatePortalPage() {
                     Tanggal dan waktu <span className="text-red-500">*</span>
                   </label>
                   <input
-                    id="waktu_selesai"
-                    name="waktu_selesai"
+                    value={waktuSelesai}
+                    onChange={(event) => setWaktuSelesai(event.target.value)}
                     type="datetime-local"
-                    required
-                    className="w-full min-w-0 rounded-xl border border-gray-300 bg-gray-50 px-3 py-3 text-sm text-gray-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                    className={inputClass(
+                      errors?.errors?.waktu_selesai != null
+                    )}
                   />
+                  {errors?.errors?.waktu_selesai?.map((message, index) => {
+                    return (
+                      <small key={index} className="mt-2 text-xs text-red-500">
+                        <p>{message}</p>
+                      </small>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -215,13 +312,13 @@ export default function CreatePortalPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Aktif */}
-                <label className="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-gray-200 p-4 transition has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50/60 hover:border-emerald-300">
+                <label className={inputClass(errors?.errors?.status != null)}>
                   <input
                     type="radio"
                     name="status"
                     value="AKTIF"
+                    onChange={(event) => setStatus(event.target.value)}
                     className="mt-1 h-4 w-4 accent-emerald-600"
-                    required
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -238,13 +335,13 @@ export default function CreatePortalPage() {
                 </label>
 
                 {/* Nonaktif */}
-                <label className="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-gray-200 p-4 transition has-[:checked]:border-gray-400 has-[:checked]:bg-gray-50 hover:border-gray-300">
+                <label className={inputClass(errors?.errors?.status != null)}>
                   <input
                     type="radio"
                     name="status"
                     value="NONAKTIF"
+                    onChange={(event) => setWaktuSelesai(event.target.value)}
                     className="mt-1 h-4 w-4 accent-gray-600"
-                    required
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -260,6 +357,13 @@ export default function CreatePortalPage() {
                   </div>
                 </label>
               </div>
+              {errors?.errors?.status?.map((message, index) => {
+                return (
+                  <small key={index} className="mt-2 text-xs text-red-500">
+                    <p>{message}</p>
+                  </small>
+                );
+              })}
             </div>
 
             {/* Information Notice */}

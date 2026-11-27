@@ -6,9 +6,8 @@ export async function getRegistrasi(): Promise<RegistrasiResponse> {
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
   });
   const responseBody = await response.json();
-  console.log(responseBody);
-
   return responseBody as RegistrasiResponse;
 }

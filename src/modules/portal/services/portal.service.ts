@@ -3,42 +3,69 @@ import {
   DetailPortalResponse,
   PortalFormRegistrasiDataResponse,
   PortalRegistrasiResponse,
+  PortalRequest,
   PortalResponse,
 } from "../../../models/portal.models";
 
 export async function getPortal(): Promise<PortalResponse> {
-  const response = await fetch(`http://localhost:3001/api/portal`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}portal`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json,",
     },
+    credentials: "include",
   });
   const responseBody = await response.json();
   return responseBody as PortalResponse;
 }
 
-export async function getDetailPortal(
-  id: number
-): Promise<DetailPortalResponse> {
-  const response = await fetch(`http://localhost:3001/api/portal/${id}`, {
-    method: "GET",
+export async function createPortal(request: PortalRequest) {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}portal`, {
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "include",
+    body: JSON.stringify(request),
   });
+  const responseBody = await response.json();
+  if (!response.ok) {
+    throw responseBody;
+  }
+  return responseBody;
+}
+
+export async function getDetailPortal(
+  id: string
+): Promise<DetailPortalResponse> {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}portal/${id}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      credentials: "include",
+    }
+  );
   const responseBody: DetailPortalResponse = await response.json();
   return responseBody;
 }
 
 export async function getActivePortal(): Promise<PortalRegistrasiResponse> {
-  const response = await fetch("http://localhost:3001/api/portal/active", {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}portal/active`,
+    {
+      method: "GET",
+      headers: {
+        // Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      credentials: "include",
+    }
+  );
   const responseBody: PortalRegistrasiResponse = await response.json();
   if (!response.ok) {
     throw responseBody;
@@ -48,16 +75,16 @@ export async function getActivePortal(): Promise<PortalRegistrasiResponse> {
 }
 
 export async function getDataFormRegistrasiPortal(
-  portal_id: number
+  portal_id: string
 ): Promise<PortalFormRegistrasiDataResponse> {
   const response = await fetch(
     `http://localhost:3001/api/portal/data-form/${portal_id}`,
     {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("access_token")}`,
         Accept: "application/json",
       },
+      credentials: "include",
     }
   );
   const responseBody: PortalFormRegistrasiDataResponse = await response.json();
@@ -71,9 +98,9 @@ export async function registrasiPortal(
     method: "POST",
     headers: {
       "Content-Type": `application/json`,
-      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
       Accept: "application/json",
     },
+    credentials: "include",
     body: JSON.stringify(payloadRegistrasi),
   });
   const responseBody = await response.json();

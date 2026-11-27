@@ -9,6 +9,7 @@ import {
   ICellRendererParams,
 } from "ag-grid-community";
 import { AgGridProvider, AgGridReact } from "ag-grid-react";
+import Link from "next/link";
 
 const modules = [AllCommunityModule];
 
@@ -180,7 +181,7 @@ export default function UsersPage() {
           justifyContent: "center",
         },
         headerClass: "ag-header-cell-center",
-        cellRenderer: (params: ICellRendererParams) => {
+        cellRenderer: (params: ICellRendererParams<User>) => {
           return (
             <div className="flex h-full items-center justify-center gap-2">
               {/* Detail */}
@@ -205,7 +206,8 @@ export default function UsersPage() {
               </button>
 
               {/* Edit */}
-              <button
+              <Link
+                href={`/users/${params.data?.id}/edit`}
                 title="Edit"
                 className="rounded-lg p-2 text-slate-400 transition hover:bg-amber-50 hover:text-amber-600"
               >
@@ -222,7 +224,7 @@ export default function UsersPage() {
                     d="m16 4 4 4M4 20l4-.8L19 8a2.12 2.12 0 00-3-3L5 16l-1 4z"
                   />
                 </svg>
-              </button>
+              </Link>
 
               {/* Hapus */}
               <button

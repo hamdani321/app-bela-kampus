@@ -1,4 +1,48 @@
+"use client";
+import {
+  CreateMahasiswaValidationErrors,
+  MahasiswaRequest,
+} from "@/src/models/mahasiswa.models";
+import { createMahasiswa } from "@/src/modules/mahasiswa/services/mahasiswa.service";
+import React, { useState } from "react";
+
 export default function CreateMahasiswaPage() {
+  const [nama, setNama] = useState("");
+  const [nim, setNIM] = useState("");
+  const [email, setEmail] = useState("");
+  const [jenisKelamin, setJenisKelamin] = useState("");
+  const [kodeKelas, setKodeKelas] = useState("");
+  const [kodeProdi, setKodeProdi] = useState("");
+
+  const [errors, setErrors] = useState<CreateMahasiswaValidationErrors>();
+
+  const [loading, setLoading] = useState<boolean>(false);
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    try {
+      const mahasiswaRequest: MahasiswaRequest = {
+        nama: nama,
+        nim: nim,
+        email: email,
+        jenis_kelamin: jenisKelamin,
+        kode_kelas: kodeKelas,
+        kode_prodi: kodeProdi,
+      };
+      const result = await createMahasiswa(mahasiswaRequest);
+      console.log(result);
+    } catch (error: any) {
+      setErrors(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputClass = (isError: boolean) => {
+    return `w-full rounded-xl border ${
+      isError ? "border-red-500" : "border-slate-200"
+    }  bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10`;
+  };
   return (
     <>
       <div className="mx-auto max-w-7xl space-y-6">
@@ -104,7 +148,7 @@ export default function CreateMahasiswaPage() {
         </div> */}
 
         {/* Form */}
-        <form className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Identitas Mahasiswa */}
           <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="flex items-center gap-4 border-b border-slate-100 px-5 py-5 sm:px-7">
@@ -146,17 +190,16 @@ export default function CreateMahasiswaPage() {
                 </label>
                 <input
                   id="nama"
-                  name="nama"
                   type="text"
-                  required
-                  maxLength={255}
+                  value={nama}
+                  onChange={(event) => setNama(event.target.value)}
                   autoComplete="name"
                   placeholder="Masukkan nama lengkap mahasiswa"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.nama != null)}
                 />
-                <p className="mt-2 text-xs text-slate-400">
-                  Isi nama sesuai data akademik resmi.
-                </p>
+                {errors?.errors.nama.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
               </div>
 
               {/* NIM */}
@@ -170,17 +213,19 @@ export default function CreateMahasiswaPage() {
                 </label>
                 <input
                   id="nim"
-                  name="nim"
                   type="text"
-                  required
-                  maxLength={30}
+                  value={nim}
+                  onChange={(event) => setNIM(event.target.value)}
                   autoComplete="off"
                   placeholder="Contoh: 230101001"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  className={inputClass(errors?.errors?.nim != null)}
                 />
-                <p className="mt-2 text-xs text-slate-400">
+                {errors?.errors.nim.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
+                {/* <p className="mt-2 text-xs text-slate-400">
                   NIM digunakan sebagai identitas unik mahasiswa.
-                </p>
+                </p> */}
               </div>
 
               {/* Email */}
@@ -193,14 +238,16 @@ export default function CreateMahasiswaPage() {
                 </label>
                 <input
                   id="email"
-                  name="email"
-                  type="email"
-                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   maxLength={255}
                   autoComplete="email"
-                  placeholder="mahasiswa@contoh.com"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  placeholder="mahasiswa@students.poltek-kampar.ac.id"
+                  className={inputClass(errors?.errors?.email != null)}
                 />
+                {errors?.errors.email.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
               </div>
 
               {/* Jenis Kelamin */}
@@ -209,13 +256,21 @@ export default function CreateMahasiswaPage() {
                   Jenis Kelamin <span className="text-rose-500">*</span>
                 </label>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/70 has-[:checked]:ring-2 has-[:checked]:ring-indigo-500/10">
+                <div
+                  className={`grid rounded-xl grid-cols-1  gap-4 sm:grid-cols-2`}
+                >
+                  <label
+                    className={`group flex cursor-pointer items-center gap-4 rounded-xl border ${
+                      errors?.errors?.jenis_kelamin != null
+                        ? "border-red-500"
+                        : "border-slate-200"
+                    }  bg-white p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/70 has-[:checked]:ring-2 has-[:checked]:ring-indigo-500/10`}
+                  >
                     <input
                       type="radio"
+                      value="Laki-Laki"
                       name="jenis_kelamin"
-                      value="L"
-                      required
+                      onChange={(event) => setJenisKelamin(event.target.value)}
                       className="h-4 w-4 accent-indigo-600"
                     />
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-100">
@@ -245,12 +300,18 @@ export default function CreateMahasiswaPage() {
                     </div>
                   </label>
 
-                  <label className="group flex cursor-pointer items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-pink-300 hover:bg-pink-50/40 has-[:checked]:border-pink-500 has-[:checked]:bg-pink-50/70 has-[:checked]:ring-2 has-[:checked]:ring-pink-500/10">
+                  <label
+                    className={`group flex cursor-pointer items-center gap-4 rounded-xl border ${
+                      errors?.errors?.jenis_kelamin != null
+                        ? "border-red-500"
+                        : "border-slate-200"
+                    }  bg-white p-4 transition hover:border-indigo-300 hover:bg-indigo-50/40 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/70 has-[:checked]:ring-2 has-[:checked]:ring-indigo-500/10`}
+                  >
                     <input
                       type="radio"
+                      onChange={(event) => setJenisKelamin(event.target.value)}
+                      value="Perempuan"
                       name="jenis_kelamin"
-                      value="P"
-                      required
                       className="h-4 w-4 accent-pink-600"
                     />
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-50 text-pink-600 transition group-hover:bg-pink-100">
@@ -280,6 +341,9 @@ export default function CreateMahasiswaPage() {
                     </div>
                   </label>
                 </div>
+                {errors?.errors.jenis_kelamin.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
               </div>
             </div>
           </section>
@@ -327,10 +391,10 @@ export default function CreateMahasiswaPage() {
                 </label>
                 <select
                   id="kelas_id"
-                  name="kelas_id"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  value={nama}
+                  onChange={(event) => setKodeKelas(event.target.value)}
+                  className={inputClass(errors?.errors.kode_kelas != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 >
                   <option value="" disabled>
                     Pilih kelas mahasiswa
@@ -340,9 +404,12 @@ export default function CreateMahasiswaPage() {
                   <option value="2">Kelas B</option>
                   <option value="3">Kelas C</option>
                 </select>
-                <p className="mt-2 text-xs text-slate-400">
+                {errors?.errors.kode_kelas.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
+                {/* <p className="mt-2 text-xs text-slate-400">
                   Pilih kelas sesuai penempatan akademik mahasiswa.
-                </p>
+                </p> */}
               </div>
 
               {/* Prodi */}
@@ -355,10 +422,10 @@ export default function CreateMahasiswaPage() {
                 </label>
                 <select
                   id="prodi_id"
-                  name="prodi_id"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
+                  value={kodeProdi}
+                  onChange={(event) => setKodeProdi(event.target.value)}
+                  className={inputClass(errors?.errors.kode_prodi != null)}
+                  // className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
                 >
                   <option value="" disabled>
                     Pilih program studi
@@ -369,9 +436,12 @@ export default function CreateMahasiswaPage() {
                   <option value="3">Teknik Mesin</option>
                   <option value="4">Teknik Pengolahan Sawit</option>
                 </select>
-                <p className="mt-2 text-xs text-slate-400">
+                {errors?.errors.kode_prodi.map((message) => {
+                  return <p className="mt-2 text-xs text-red-400">{message}</p>;
+                })}
+                {/* <p className="mt-2 text-xs text-slate-400">
                   Pilih program studi sesuai data akademik.
-                </p>
+                </p> */}
               </div>
             </div>
           </section>
@@ -393,6 +463,60 @@ export default function CreateMahasiswaPage() {
 
                 <button
                   type="submit"
+                  disabled={loading}
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg transition active:scale-[0.98] ${
+                    loading
+                      ? "cursor-not-allowed bg-indigo-400"
+                      : "bg-indigo-600 shadow-indigo-600/20 hover:bg-indigo-700"
+                  }`}
+                >
+                  {loading ? (
+                    <>
+                      <svg
+                        className="h-4 w-4 animate-spin"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                        />
+                      </svg>
+                      Please wait...
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                      Simpan Mahasiswa
+                    </>
+                  )}
+                </button>
+
+                {/* <button
+                  type="submit"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-[0.98]"
                 >
                   <svg
@@ -410,7 +534,7 @@ export default function CreateMahasiswaPage() {
                     />
                   </svg>
                   Simpan Mahasiswa
-                </button>
+                </button> */}
               </div>
             </div>
           </div>

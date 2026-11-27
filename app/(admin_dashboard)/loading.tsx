@@ -79,17 +79,6 @@ export default function Loading() {
               Bela Kampus · Portal Administrasi
             </div>
           </div>
-
-          {/* <style tsx>{`
-            @keyframes loading {
-              0% {
-                transform: translateX(-100%);
-              }
-              100% {
-                transform: translateX(250%);
-              }
-            }
-          `}</style> */}
         </div>
       </div>
     </>

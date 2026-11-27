@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Sidebar from "@/src/components/Sidebar";
+import { useAuth } from "@/src/context/auth-context";
 
 // type MenuItem = {
 //   label: string;
@@ -209,6 +210,9 @@ export default function AdminLayout({
   // const [statusFilter, setStatusFilter] = useState("Semua status");
   const [notificationsRead, setNotificationsRead] = useState(false);
   const [messageText, setMessageText] = useState("");
+
+  const { user } = useAuth();
+
   const [messages, setMessages] = useState([
     {
       name: "Admin Akademik",
@@ -707,7 +711,8 @@ export default function AdminLayout({
                   </div>
                   <div className="hidden text-left sm:block">
                     <p className="text-xs font-bold text-slate-800">
-                      Admin Bela
+                      {/* Admin Bela */}
+                      {user?.name}
                     </p>
                     <p className="mt-1 text-[10px] text-slate-400">
                       Administrator
@@ -722,9 +727,9 @@ export default function AdminLayout({
                 {showProfile && (
                   <div className="absolute right-0 top-14 z-50 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-200/70">
                     <div className="border-b border-slate-100 px-3 py-3">
-                      <p className="text-xs font-bold">Admin Bela Kampus</p>
+                      <p className="text-xs font-bold">{user?.name}</p>
                       <p className="mt-1 truncate text-[11px] text-slate-400">
-                        admin@poltek-kampar.ac.id
+                        {user?.email}
                       </p>
                     </div>
                     {[
