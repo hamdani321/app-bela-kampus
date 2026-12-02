@@ -190,7 +190,7 @@ export default function CreateTahunAjaranPage() {
                   placeholder="Contoh: 2027"
                   value={tahun}
                   onChange={(event) => setTahun(event.target.value)}
-                  className={inputClass(errors?.errors.tahun != null)}
+                  className={inputClass(errors?.errors?.tahun != null)}
                 />
                 <p className="mt-2 text-xs text-gray-500">
                   Tahun akhir periode akademik.
@@ -253,7 +253,7 @@ export default function CreateTahunAjaranPage() {
               {/* Ganjil */}
               <label
                 className={`border ${
-                  errors?.errors.tipe != null
+                  errors?.errors?.tipe != null
                     ? "border-red-500"
                     : "border-gray-200"
                 }  group flex cursor-pointer items-start gap-4 rounded-2xl p-5 transition hover:border-amber-300 has-[:checked]:border-amber-400 has-[:checked]:bg-amber-50/60`}
@@ -298,7 +298,7 @@ export default function CreateTahunAjaranPage() {
               {/* Genap */}
               <label
                 className={`border ${
-                  errors?.errors.tipe != null
+                  errors?.errors?.tipe != null
                     ? "border-red-500"
                     : "border-gray-200"
                 } group flex cursor-pointer items-start gap-4 rounded-2xl p-5 transition hover:border-emerald-300 has-[:checked]:border-emerald-400 has-[:checked]:bg-emerald-50/60`}

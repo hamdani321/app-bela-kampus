@@ -10,7 +10,8 @@ import {
 } from "ag-grid-community";
 import { AgGridProvider, AgGridReact } from "ag-grid-react";
 import { Registrasi } from "@/src/models/registrasi.models";
-import { Eye, UserRound, Users } from "lucide-react";
+import { Check, CheckLine, Eye, UserRound, Users, X } from "lucide-react";
+import Link from "next/link";
 
 const modules = [AllCommunityModule];
 export default function DetailDataPortal() {
@@ -78,12 +79,14 @@ export default function DetailDataPortal() {
         cellRenderer: (params: ICellRendererParams<Registrasi>) => (
           <div className="flex h-full flex-col justify-center gap-1.5">
             <p className="line-clamp-2 text-sm font-semibold text-slate-700">
-              {portal?.tahun_ajaran?.nama}
+              {/* {portal?.tahun_ajaran?.nama} */}
+              {params.data?.portal?.tahun_ajaran?.nama}
             </p>
 
             <div className="flex items-center gap-1.5 text-xs text-slate-500">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-              {portal?.tahun_ajaran?.tahun}
+              {params.data?.portal?.tahun_ajaran?.tahun}{" "}
+              {params.data?.portal?.tahun_ajaran?.jenis}
             </div>
           </div>
         ),
@@ -160,12 +163,28 @@ export default function DetailDataPortal() {
         filter: false,
         cellRenderer: ({ data }: { data: Registrasi }) => (
           <div className="flex h-full items-center justify-center gap-1.5">
+            <Link
+              href={`/registrasi-portal/${data.id}`}
+              title="Lihat detail"
+              className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+            >
+              <Eye size={17} />
+            </Link>
+
             <button
               type="button"
               title="Lihat detail"
               className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
             >
-              <Eye size={17} />
+              <Check color="#00c213" size={17} />
+            </button>
+
+            <button
+              type="button"
+              title="Lihat detail"
+              className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+            >
+              <X color="#f50008" />
             </button>
           </div>
         ),
@@ -260,15 +279,6 @@ export default function DetailDataPortal() {
                 {portal?.tahun_ajaran?.jenis}
               </p>
             </div>
-
-            {/* <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                Kelompok
-              </p>
-              <p className="mt-2 text-base font-bold text-slate-800">
-                Kelompok A
-              </p>
-            </div> */}
 
             <div className="rounded-xl bg-slate-50 p-4">
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">

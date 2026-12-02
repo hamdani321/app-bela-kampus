@@ -27,6 +27,7 @@ import {
   ICellRendererParams,
 } from "ag-grid-community";
 import { AgGridProvider, AgGridReact } from "ag-grid-react";
+import Link from "next/link";
 
 const modules = [AllCommunityModule];
 
@@ -351,20 +352,18 @@ export default function RegistrasiPortalPage() {
           return (
             <div className="flex h-full items-center justify-center gap-2">
               {/* Detail */}
-              <button
-                type="button"
+              <Link
+                href={`/registrasi-portal/${params.data?.id}`}
                 title="Lihat detail"
-                // onClick={() => handleDetail(registrasi)}
                 className="flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
               >
                 <Eye size={15} />
-              </button>
+              </Link>
 
               {/* Edit */}
               <button
                 type="button"
                 title="Edit registrasi"
-                // onClick={() => handleEdit(registrasi)}
                 className="flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-all hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600"
               >
                 <Pencil size={15} />
@@ -374,7 +373,6 @@ export default function RegistrasiPortalPage() {
               <button
                 type="button"
                 title="Hapus registrasi"
-                // onClick={() => handleDelete(registrasi)}
                 className="flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-600"
               >
                 <Trash2 size={15} />

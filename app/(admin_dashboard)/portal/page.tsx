@@ -220,53 +220,207 @@ export default function PortalRegistrasiPage() {
 
             {/* Registration Action */}
             <section className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+              {registrasi != null || registrasiAnggota != null ? (
+                <>
+                  {/* Header Status */}
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="size-8"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75"
+                        />
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                        Registrasi Berhasil
+                      </span>
+
+                      <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-800">
+                        Kamu sudah terdaftar!
+                      </h2>
+
+                      <p className="mt-1 text-sm leading-6 text-slate-500">
+                        Terima kasih telah berpartisipasi dalam program Bela
+                        Kampus.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Informasi Registrasi */}
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <div className="mb-4 flex items-center gap-2">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        className="size-5 text-slate-400"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+                        />
+                      </svg>
+
+                      <h3 className="text-sm font-semibold text-slate-700">
+                        Informasi Registrasi
+                      </h3>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-sm text-slate-500">
+                          Jenis Registrasi
+                        </span>
+                        <span className="text-sm font-medium text-slate-700">
+                          {registrasi?.tipe ?? ""}{" "}
+                          {registrasiAnggota?.registrasi?.tipe ?? ""}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-sm text-slate-500">Status</span>
+                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+                          <span className="size-2 rounded-full bg-emerald-500" />
+                          Terdaftar
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-sm text-slate-500">
+                          Tanggal Registrasi
+                        </span>
+                        <span className="text-sm font-medium text-slate-700">
+                          {/* 02 Desember 2026 */}
+                          {registrasi != null
+                            ? formatDate(registrasi?.createdAt)
+                            : null}
+                          {registrasiAnggota != null
+                            ? formatDate(
+                                registrasiAnggota.registrasi?.createdAt
+                              )
+                            : null}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Informasi Lanjutan */}
+                  <div className="flex items-start gap-3 rounded-xl bg-blue-50 p-4">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="mt-0.5 size-5 shrink-0 text-blue-600"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 11v5m0-8h.01"
+                      />
+                    </svg>
+
+                    <p className="text-sm leading-6 text-blue-700">
+                      Registrasi kamu telah tersimpan. Silakan lanjutkan dengan
+                      mengisi laporan kegiatan setelah melakukan promosi ke
+                      sekolah.
+                    </p>
+                  </div>
+
+                  {/* Action */}
+                  <Link
+                    href={
+                      registrasi != null
+                        ? `/portal/registrasi/detail/${registrasi?.id}`
+                        : `/portal/registrasi/detail/${registrasiAnggota?.registrasi?.id}`
+                    }
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-emerald-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                   >
-                    <path
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm10-2v6m3-3h-6"
-                    />
-                  </svg>
-                </div>
+                    Lihat Detail Registrasi
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="size-4 transition-transform group-hover:translate-x-1"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 12h14m-7-7 7 7-7 7"
+                      />
+                    </svg>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                      <svg
+                        className="h-6 w-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm10-2v6m3-3h-6"
+                        />
+                      </svg>
+                    </div>
 
-                <h3 className="mt-4 text-lg font-bold text-slate-900">
-                  Siap Mendaftar?
-                </h3>
+                    <h3 className="mt-4 text-lg font-bold text-slate-900">
+                      Siap Mendaftar?
+                    </h3>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Segera daftarkan kelompokmu sebelum periode registrasi
-                  berakhir.
-                </p>
-              </div>
+                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                      Segera daftarkan kelompokmu sebelum periode registrasi
+                      berakhir.
+                    </p>
+                  </div>
 
-              <Link
-                href={`/portal/registrasi/${dataPortal.id}`}
-                // onClick={() => console.log("Menu registrasi", dataPortal.id)}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700"
-              >
-                Mulai Registrasi
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 12h14m-6-6 6 6-6 6"
-                  />
-                </svg>
-              </Link>
+                  <Link
+                    href={`/portal/registrasi/${dataPortal.id}`}
+                    // onClick={() => console.log("Menu registrasi", dataPortal.id)}
+                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700"
+                  >
+                    Mulai Registrasi
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M5 12h14m-6-6 6 6-6 6"
+                      />
+                    </svg>
+                  </Link>
+                </>
+              )}
             </section>
           </div>
 

@@ -12,22 +12,25 @@ export async function login(
     credentials: "include",
     body: JSON.stringify(loginRequest),
   });
-  const responseBody: LoginResponse = await response.json();
+  const responseBody = await response.json();
   if (!response.ok) {
     throw responseBody;
   }
-  return responseBody;
+  return responseBody as LoginResponse;
 }
 
 export async function currentUser() {
   try {
-    const response = await fetch(`http://localhost:3001/api/auth/user`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-      credentials: "include",
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}auth/user`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+        credentials: "include",
+      }
+    );
 
     if (!response.ok) {
       if (response.status === 401) {

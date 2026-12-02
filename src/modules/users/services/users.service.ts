@@ -1,7 +1,7 @@
 import { FindUserResponse, UserResponse } from "@/src/models/user.models";
 
 export async function getUsers(): Promise<UserResponse> {
-  const response = await fetch(`http://localhost:3001/api/users`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}users`, {
     method: "GET",
     headers: {
       Accept: "application/json",

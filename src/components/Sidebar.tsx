@@ -16,40 +16,74 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "../context/auth-context";
 
 type MenuItem = {
   label: string;
   href: string;
   icon: typeof LayoutDashboard;
+  roles: string[];
 };
 
 const navigation: { title: string; items: MenuItem[] }[] = [
   {
-    title: "MENU UTAMA",
+    title: "DATA MASTER",
     items: [
-      { label: "Dashboard", icon: LayoutDashboard, href: "/dashboard" },
-      { label: "Mahasiswa", icon: GraduationCap, href: "/mahasiswa" },
-      { label: "Sekolah", icon: School, href: "/sekolah" },
-      { label: "Kelas", icon: School, href: "/kelas" },
-      { label: "Prodi", icon: School, href: "/prodi" },
+      {
+        label: "Dashboard",
+        icon: LayoutDashboard,
+        href: "/dashboard",
+        roles: ["ADMIN", "MAHASISWA"],
+      },
+      {
+        label: "Mahasiswa",
+        icon: GraduationCap,
+        href: "/mahasiswa",
+        roles: ["ADMIN"],
+      },
+      { label: "Sekolah", icon: School, href: "/sekolah", roles: ["ADMIN"] },
+      { label: "Kelas", icon: School, href: "/kelas", roles: ["ADMIN"] },
+      { label: "Prodi", icon: School, href: "/prodi", roles: ["ADMIN"] },
     ],
   },
   {
     title: "MANAJEMEN KEGIATAN",
     items: [
-      { label: "Data Portal", icon: PanelsTopLeft, href: "/data-portal" },
-      { label: "Portal", icon: PanelsTopLeft, href: "/portal" },
-      { label: "Tahun Ajaran", icon: CalendarDays, href: "/tahun-ajaran" },
+      {
+        label: "Data Portal",
+        icon: PanelsTopLeft,
+        href: "/data-portal",
+        roles: ["ADMIN"],
+      },
+      {
+        label: "Portal",
+        icon: PanelsTopLeft,
+        href: "/portal",
+        roles: ["MAHASISWA"],
+      },
+      {
+        label: "Kegiatan & Laporan",
+        icon: PanelsTopLeft,
+        href: "/kegiatan-laporan",
+        roles: ["MAHASISWA"],
+      },
+      {
+        label: "Tahun Ajaran",
+        icon: CalendarDays,
+        href: "/tahun-ajaran",
+        roles: ["ADMIN"],
+      },
       {
         label: "Registrasi Portal",
         icon: ClipboardList,
         href: "/registrasi-portal",
+        roles: ["ADMIN"],
       },
     ],
   },
   {
     title: "PENGATURAN",
-    items: [{ label: "User", icon: Users, href: "/users" }],
+    items: [{ label: "User", icon: Users, href: "/users", roles: ["ADMIN"] }],
   },
 ];
 export default function Sidebar({
@@ -68,6 +102,8 @@ export default function Sidebar({
   setActiveMenu: React.Dispatch<React.SetStateAction<string>>;
 }) {
   const pathName = usePathname();
+  const { user } = useAuth();
+  // console.log(user);
 
   return (
     <>
@@ -115,67 +151,77 @@ export default function Sidebar({
         )}
 
         <nav className="flex-1 overflow-y-auto px-3 pb-5 pt-6">
-          {navigation.map((group) => (
-            <div key={group.title} className="mb-7">
-              {(sidebarOpen || mobileSidebar) && (
-                <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.15em] text-slate-400">
-                  {group.title}
-                </p>
-              )}
-              <div className="space-y-1">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  //   const active = activeMenu === item.label;
-                  const active =
-                    pathName.replace("/", "").toLocaleLowerCase() ==
-                    item.label.toLocaleLowerCase();
+          {navigation.map((group) => {
+            return (
+              <div key={group.title} className="mb-7">
+                {(sidebarOpen || mobileSidebar) && (
+                  <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.15em] text-slate-400">
+                    {group.title}
+                  </p>
+                )}
+                <div className="space-y-1">
+                  {group.items.map((item) => {
+                    const canRender = user?.roles?.every((userRole) => {
+                      return item.roles.includes(userRole.role);
+                    });
 
-                  return (
-                    <Link
-                      href={item.href}
-                      key={item.label}
-                      title={!sidebarOpen ? item.label : undefined}
-                      // onClick={() => {
-                      //   setActiveMenu(item.label);
-                      //   setMobileSidebar(false);
-                      //   closePanels();
-                      // }}
-                      className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[13px] font-semibold transition-all ${
-                        active
-                          ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
-                          : "text-slate-500 hover:bg-slate-50 hover:text-indigo-600"
-                      }`}
-                    >
-                      {active && (
-                        <span className="absolute -left-3 top-2 h-8 w-1 rounded-r-full bg-indigo-600" />
-                      )}
-                      <Icon
-                        size={19}
-                        className="shrink-0"
-                        strokeWidth={active ? 2.3 : 1.8}
-                      />
-                      {(sidebarOpen || mobileSidebar) && (
-                        <>
-                          <span className="flex-1">{item.label}</span>
-                          {item.label === "Registrasi Portal" && (
-                            <span
-                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
-                                active
-                                  ? "bg-white/20 text-white"
-                                  : "bg-indigo-50 text-indigo-600"
-                              }`}
-                            >
-                              8
-                            </span>
-                          )}
-                        </>
-                      )}
-                    </Link>
-                  );
-                })}
+                    if (!canRender) {
+                      return null;
+                    }
+
+                    const Icon = item.icon;
+                    //   const active = activeMenu === item.label;
+                    const active =
+                      pathName.replace("/", "").toLocaleLowerCase() ==
+                      item.label.toLocaleLowerCase();
+
+                    return (
+                      <Link
+                        href={item.href}
+                        key={item.label}
+                        title={!sidebarOpen ? item.label : undefined}
+                        // onClick={() => {
+                        //   setActiveMenu(item.label);
+                        //   setMobileSidebar(false);
+                        //   closePanels();
+                        // }}
+                        className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[13px] font-semibold transition-all ${
+                          active
+                            ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
+                            : "text-slate-500 hover:bg-slate-50 hover:text-indigo-600"
+                        }`}
+                      >
+                        {active && (
+                          <span className="absolute -left-3 top-2 h-8 w-1 rounded-r-full bg-indigo-600" />
+                        )}
+                        <Icon
+                          size={19}
+                          className="shrink-0"
+                          strokeWidth={active ? 2.3 : 1.8}
+                        />
+                        {(sidebarOpen || mobileSidebar) && (
+                          <>
+                            <span className="flex-1">{item.label}</span>
+                            {item.label === "Registrasi Portal" && (
+                              <span
+                                className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                                  active
+                                    ? "bg-white/20 text-white"
+                                    : "bg-indigo-50 text-indigo-600"
+                                }`}
+                              >
+                                8
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </nav>
 
         {(sidebarOpen || mobileSidebar) && (

@@ -4,7 +4,7 @@ import {
 } from "../../../models/sekolah.models";
 
 export async function getSekolah(): Promise<SekolahResponse> {
-  const response = await fetch(`http://localhost:3001/api/sekolah`, {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}sekolah`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

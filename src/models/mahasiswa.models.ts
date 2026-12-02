@@ -2,12 +2,12 @@ import { Kelas } from "./kelas.models";
 import { Prodi } from "./prodi.models";
 
 export class Mahasiswa {
-  id: number = 0;
+  id: string = "";
   nama: string = "";
   email: string = "";
   nim: string = "";
-  kode_prodi: number = 0;
-  kelas_id: number = 0;
+  kode_prodi: string = "";
+  kelas_id: string = "";
   jenis_kelamin: "LAKI_LAKI" | "PEREMPUAN" = "LAKI_LAKI";
   createdAt?: string;
   updatedAt?: string;

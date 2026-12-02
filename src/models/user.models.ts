@@ -1,7 +1,12 @@
+import { Mahasiswa } from "./mahasiswa.models";
+
 export class User {
   id: number = 0;
   name: string = "";
   email: string = "";
+
+  //relasi
+  mahasiswa: Mahasiswa | null = null;
   roles?: RoleUsers[];
 }
 

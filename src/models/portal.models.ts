@@ -4,8 +4,8 @@ import { Sekolah } from "./sekolah.models";
 import { TahunAjaran } from "./tahun_ajaran.models";
 
 export class Portal {
-  id: number = 0;
-  tahun_ajaran_id: number = 0;
+  id: string = "";
+  tahun_ajaran_id: string = "";
   waktu_selesai: string = "";
   waktu_mulai: string = "";
   status: "AKTIF" | "NONAKTIF" = "NONAKTIF";
@@ -61,3 +61,11 @@ export interface PortalFormRegistrasiDataResponse {
     mahasiswa: Mahasiswa[];
   };
 }
+
+// export interface ReportKegiatanPayload {
+//   nama_pic: string;
+//   nomor_hp_pic: string;
+//   link_video: string;
+//   deskripsi: string;
+
+// }

@@ -10,6 +10,7 @@ import {
 } from "@/src/modules/auth/auth.request";
 import { useRouter } from "next/navigation";
 import Alert from "@/src/components/ui/Alert";
+import { useAuth } from "@/src/context/auth-context";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -48,6 +49,8 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<LoginErrorResponse>();
   const router = useRouter();
 
+  const { setUser } = useAuth();
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
 
@@ -58,8 +61,7 @@ export default function LoginPage() {
     };
     try {
       const result = await login(loginRequest);
-      console.log(result);
-
+      setUser(result.data);
       router.push("/dashboard");
     } catch (error) {
       setErrors(error as LoginErrorResponse);

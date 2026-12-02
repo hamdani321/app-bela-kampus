@@ -3,10 +3,10 @@ import { Portal } from "./portal.models";
 import { Sekolah } from "./sekolah.models";
 
 export class Registrasi {
-  id: number = 0;
-  portal_id: number = 0;
-  sekolah_id: number = 0;
-  nim_mahasiswa: number = 0;
+  id: string = "";
+  portal_id: string = "";
+  sekolah_id: string = "";
+  nim_mahasiswa: string = "";
   tipe: "INDIVIDU" | "KELOMPOK" = "INDIVIDU";
   status: "Pending" | "Approve" = "Pending";
   createdAt?: string;
@@ -27,6 +27,9 @@ export class RegistrasiAnggota {
   nim_mahasiswa: number = 0;
   createdAt?: string;
   updatedAt?: string;
+  //relasi
+  mahasiswa: Mahasiswa | null = null;
+  registrasi: Registrasi | null = null;
 }
 
 export interface RegistrasiResponse {

@@ -354,32 +354,6 @@ export default function EditUsersPage() {
                     Pilih role yang akan diberikan kepada pengguna.
                   </p>
                 </div>
-                {/* <div>
-              <label
-                htmlFor="role"
-                className="mb-2 block text-sm font-medium text-gray-700"
-              >
-                Role Pengguna
-                <span className="ml-1 text-red-500">*</span>
-              </label>
-
-              <select
-                id="role"
-                name="role"
-                defaultValue=""
-                className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-              >
-                <option value="" disabled>
-                  Pilih role pengguna
-                </option>
-                <option value="admin">Admin</option>
-                <option value="mahasiswa">Mahasiswa</option>
-              </select>
-
-              <p className="mt-2 text-xs text-gray-500">
-                Role menentukan hak akses pengguna terhadap aplikasi.
-              </p>
-            </div> */}
 
                 {/* Footer Buttons */}
                 <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:justify-end">
@@ -416,9 +390,6 @@ export default function EditUsersPage() {
           </div>
         </>
       )}
-      {/* <main className="mx-auto max-w-[1600px] p-4 sm:p-6 xl:p-9"> */}
-      {/* <div className="mx-auto max-w-3xl"> */}
-      {/* </main> */}
     </>
   );
 }

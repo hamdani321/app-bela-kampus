@@ -1,5 +1,5 @@
 export class TahunAjaran {
-  id: number = 0;
+  id: string = "";
   nama: string = "";
   tahun: number = 0;
   jenis: "Ganjil" | "Genap" = "Genap";

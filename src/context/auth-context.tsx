@@ -10,10 +10,9 @@ import {
 } from "react";
 import { User } from "../models/user.models";
 
-// import type { User } from "@/types/user";
-
 interface AuthContextType {
   user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   loading: boolean;
   isAuthenticated: boolean;
   refreshUser: () => Promise<void>;
@@ -47,10 +46,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       const responseBody = await response.json();
-
       setUser(responseBody.user ?? responseBody);
     } catch (error) {
-      console.error("Gagal mengambil data user:", error);
       setUser(null);
     }
   }, []);
@@ -84,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        setUser,
         loading,
         isAuthenticated: !!user,
         refreshUser,

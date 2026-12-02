@@ -78,7 +78,7 @@ export async function getDataFormRegistrasiPortal(
   portal_id: string
 ): Promise<PortalFormRegistrasiDataResponse> {
   const response = await fetch(
-    `http://localhost:3001/api/portal/data-form/${portal_id}`,
+    `${process.env.NEXT_PUBLIC_API_URL}portal/data-form/${portal_id}`,
     {
       method: "GET",
       headers: {
@@ -94,16 +94,41 @@ export async function getDataFormRegistrasiPortal(
 export async function registrasiPortal(
   payloadRegistrasi: RegistrasiPortalRequest
 ) {
-  const response = await fetch(`http://localhost:3001/api/portal/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": `application/json`,
-      Accept: "application/json",
-    },
-    credentials: "include",
-    body: JSON.stringify(payloadRegistrasi),
-  });
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}portal/register`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": `application/json`,
+        Accept: "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(payloadRegistrasi),
+    }
+  );
   const responseBody = await response.json();
+  if (!response.ok) {
+    throw responseBody;
+  }
+  return responseBody;
+}
+
+export async function createReport(formData: FormData) {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}portal/registrasi/create-report`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      credentials: "include",
+      body: formData,
+    }
+  );
+
+  const responseBody = await response.json();
+  console.log(responseBody);
+
   if (!response.ok) {
     throw responseBody;
   }
